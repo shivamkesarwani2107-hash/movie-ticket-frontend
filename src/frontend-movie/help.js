@@ -1,5 +1,4 @@
 import Header from "./header";
-import Footer from "./footer";
 
 export default function Help() {
     return (
@@ -62,20 +61,10 @@ export default function Help() {
                         <p>• Carry a valid ID if requested by the theatre.</p>
                     </div>
 
-                    <div className="bg-white p-6 rounded-lg shadow-md">
-                        <h2 className="text-2xl font-semibold mb-4">
-                            📞 Contact Support
-                        </h2>
-
-                        <p>📧 Email : support@movieticket.com</p>
-                        <p>📱 Phone : +91 93369991973</p>
-                        <p>🕒 Support : 9:00 AM - 9:00 PM</p>
-                    </div>
+                    
 
                 </div>
             </div>
-
-            <Footer />
         </>
     );
 }

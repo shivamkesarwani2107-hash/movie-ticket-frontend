@@ -1,6 +1,4 @@
 import Header from "./header";
-import Footer from "./footer";
-
 export default function Contact() {
   return (
     <>
@@ -43,41 +41,11 @@ export default function Contact() {
               </p>
             </div>
 
-            <div>
-              <h2 className="text-2xl font-semibold mb-4">
-                ✉️ Send a Message
-              </h2>
-
-              <input
-                type="text"
-                placeholder="👤 Your Name"
-                className="w-full border border-gray-300 rounded-md p-3 mb-4 outline-none"
-              />
-
-              <input
-                type="email"
-                placeholder="📧 Your Email"
-                className="w-full border border-gray-300 rounded-md p-3 mb-4 outline-none"
-              />
-
-              <textarea
-                rows="5"
-                placeholder="💬 Your Message"
-                className="w-full border border-gray-300 rounded-md p-3 mb-4 outline-none resize-none"
-              ></textarea>
-
-              <button className="w-full bg-red-500 text-white py-3 rounded-md hover:bg-red-600">
-                📨 Send Message
-              </button>
-            </div>
-
           </div>
 
         </div>
 
       </div>
-
-      <Footer />
     </>
   );
 }

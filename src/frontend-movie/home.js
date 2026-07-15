@@ -1,6 +1,6 @@
 import Header from "./header";
 import Footer from "./footer";
-import Movie from "./movie";
+import Movie from "./movie";  
 
 export default function Home() {
   return (
@@ -14,7 +14,7 @@ export default function Home() {
         </h1>
 
         <p className="text-center text-gray-600 mt-3 text-lg">
-          Book your favourite movies anytime, anywhere.
+          Book your favourite movies anytime, anywhere.    
         </p>
 
         <img
@@ -22,7 +22,7 @@ export default function Home() {
           alt="Movie Banner"
           className="w-full mt-5 h-[450px] object-cover rounded-xl shadow-lg"
         />
-
+          
       </div>
 
       <Movie />

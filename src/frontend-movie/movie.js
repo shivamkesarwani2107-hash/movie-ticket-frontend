@@ -13,7 +13,6 @@ export default function Movie() {
 
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
 
-          {/* Movie Card 1 */}
           <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 transition duration-300">
 
             <img
@@ -38,7 +37,6 @@ export default function Movie() {
 
           </div>
 
-          {/* Movie Card 2 */}
           <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 transition duration-300">
 
             <img

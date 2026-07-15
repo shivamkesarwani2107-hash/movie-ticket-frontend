@@ -16,12 +16,20 @@ function Header() {
                     className="w-80 px-4 py-2 rounded-lg bg-white text-black border border-gray-300  "
                 />
 
-                 <button
+                <button
                     onClick={() => navigate("/")}
                     className="cursor-pointer hover:text-red-500"
 
                 >
                     🏡 Home
+                </button>
+
+                <button
+                    onClick={() => navigate("/profile")}
+                    className="cursor-pointer hover:text-red-500"
+
+                >
+                    🚹 Profile
                 </button>
 
                 <button
@@ -43,7 +51,7 @@ function Header() {
                     onClick={() => navigate("/contact")}
                     className="cursor-pointer hover:text-red-500"
                 >
-                    📞 Contact 
+                    📞 Contact
                 </button>
 
                 <button
@@ -57,18 +65,12 @@ function Header() {
 
             <div className="flex items-center gap-3">
 
-                <button
-                    onClick={() => navigate("/login")}
-                    className="px-5 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition duration-300 font-medium"
-                >
-                    👤 Login
-                </button>
 
                 <button
                     onClick={() => navigate("/signup")}
                     className="px-5 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition duration-300 font-medium"
                 >
-                    ✨ Signup
+                    👤 Signup
                 </button>
 
             </div>

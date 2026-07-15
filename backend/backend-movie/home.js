@@ -1,12 +1,213 @@
 import express from "express";
 import "./mongoose.js";
+import User from "./user.js";
+import cors from "cors";
+import bcrypt from "bcryptjs";
+import Booking from "./booking.js";
+import jwt from "jsonwebtoken";
 const app = express();
 
-app.get("/",(req,resp)=>{
-    resp.send("home testing")
+app.use(cors());
+app.use(express.json());
+
+
+app.get("/", async (req, res) => {
+    try {
+
+        const users = await User.find().select("-password");
+
+        res.status(200).json({
+            totalUsers: users.length,
+            users
+        });
+
+    } catch (err) {
+
+        res.status(500).json({
+            message: err.message
+        });
+
+    }
 });
 
-app.listen(4000,()=>{
-    console.log("SERVER RUNNING ON PORT 4000" );
-    
+app.post("/signup", async (req, resp) => {
+    try {
+
+        const { name, email, password, confirmPassword } = req.body;
+
+        if (password !== confirmPassword) {
+            return resp.status(400).json({
+                message: "Password and Confirm Password do not match",
+            });
+        }
+
+        const existingUser = await User.findOne({ email });
+
+        if (existingUser) {
+            return resp.status(400).json({
+                message: "Email already exists",
+            });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        const user = new User({
+            name,
+            email,
+            password: hashedPassword,
+        });
+
+        await user.save();
+
+        resp.status(201).json({
+
+            message: "Signup Successfully",
+
+            user: {
+
+                id: user._id,
+                name: user.name,
+                email: user.email
+
+            }
+
+        });
+
+    } catch (err) {
+
+        resp.status(500).json({
+            message: err.message,
+        });
+
+    }
+});
+
+app.post("/login", async (req, res) => {
+
+    try {
+
+        const { email, password } = req.body;
+
+        const user = await User.findOne({ email });
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+
+        const isMatch = await bcrypt.compare(password, user.password);
+
+        if (!isMatch) {
+            return res.status(400).json({
+                message: "Invalid Password",
+            });
+        }
+
+        const token = jwt.sign(
+            {
+                id: user._id,
+
+                email: user.email
+            },
+            process.env.JWT_SECRET,
+
+            {
+
+                expiresIn: "7d"
+
+            }
+        );
+
+        res.status(200).json({
+
+            message: "Login Successful",
+
+            token,
+
+            user: {
+
+                id: user._id,
+                name: user.name,
+                email: user.email
+
+            }
+
+        });
+
+
+    } catch (err) {
+
+        res.status(500).json({
+            message: err.message,
+        });
+
+    }
+
+});
+
+app.post("/booking", async (req, resp) => {
+    try {
+
+        const { movieName, theatre, date, time, seats, payment } = req.body;
+
+        if (
+            !movieName ||
+            !theatre ||
+            !date ||
+            !time ||
+            !seats ||
+            !payment
+        ) {
+            return resp.status(400).json({
+                message: "All fields are required"
+            });
+        }
+
+        const booking = new Booking({
+
+            movieName,
+            theatre,
+            date,
+            time,
+            seats,
+            payment
+
+        });
+
+        await booking.save();
+
+        resp.status(201).json({
+
+            message: "Booking Successful",
+            booking
+
+        });
+
+    } catch (err) {
+
+        resp.status(500).json({
+            message: err.message
+        });
+
+    }
+});
+
+app.get("/booking", async (req, resp) => {
+    try {
+        const booking = await Booking.find();
+
+        resp.status(200).json(booking);
+    } catch (err) {
+
+        resp.status(500).json({
+            message: err.message
+        });
+
+    }
+});
+
+app.listen(4000, () => {
+    console.log("SERVER RUNNING ON PORT 4000");
+
 })

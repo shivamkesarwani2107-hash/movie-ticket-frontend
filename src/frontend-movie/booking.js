@@ -1,8 +1,62 @@
+import { useNavigate } from "react-router-dom";
 import Header from "./header";
-import Footer from "./footer";
+import { useState } from "react";
 
 export default function Booking() {
+  const [movieName, setMovieName] = useState("");
+  const [theatre, setTheatre] = useState("");
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const [seats, setSeats] = useState("");
+  const [payment, setPayment] = useState("");
+
+  const navigate = useNavigate();
+
+  const handleBooking = async () => {
+    const response = await fetch("http://localhost:4000/booking", {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+
+        movieName,
+        theatre,
+        date,
+        time,
+        seats,
+        payment
+
+      })
+
+    });
+
+
+    const data = await response.json();
+
+    if (response.ok) {
+
+      alert(data.message);
+
+      setMovieName("");
+      setTheatre("");
+      setDate("");
+      setTime("");
+      setSeats("");
+      setPayment("");
+      navigate("/payment")
+
+    } else {
+
+      alert(data.message);
+
+    }
+  }
+
   return (
+
     <>
       <Header />
 
@@ -21,6 +75,8 @@ export default function Booking() {
               <input
                 type="text"
                 placeholder="Enter Movie Name"
+                value={movieName}
+                onChange={(e) => setMovieName(e.target.value)}
                 className="w-full border rounded-md p-3 mt-2 mb-4 outline-none"
               />
 
@@ -28,12 +84,16 @@ export default function Booking() {
               <input
                 type="text"
                 placeholder="Enter Theatre Name"
+                value={theatre}
+                onChange={(e) => setTheatre(e.target.value)}
                 className="w-full border rounded-md p-3 mt-2 mb-4 outline-none"
               />
 
               <label className="font-semibold">📅 Date</label>
               <input
                 type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
                 className="w-full border rounded-md p-3 mt-2 mb-4 outline-none"
               />
             </div>
@@ -42,6 +102,8 @@ export default function Booking() {
               <label className="font-semibold">⏰ Show Time</label>
               <input
                 type="time"
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
                 className="w-full border rounded-md p-3 mt-2 mb-4 outline-none"
               />
 
@@ -49,30 +111,38 @@ export default function Booking() {
               <input
                 type="number"
                 placeholder="Enter Seats"
+                value={seats}
+                onChange={(e) => setSeats(e.target.value)}
                 className="w-full border rounded-md p-3 mt-2 mb-4 outline-none"
               />
 
               <label className="font-semibold">💳 Payment Method</label>
 
-              <select className="w-full border rounded-md p-3 mt-2 mb-4 outline-none">
-                <option>UPI</option>
-                <option>Debit Card</option>
-                <option>Credit Card</option>
-                <option>Net Banking</option>
+              <select
+                value={payment}
+                onChange={(e) => setPayment(e.target.value)}
+                className="w-full border rounded-md p-3 mt-2 mb-4 outline-none"
+              >
+                <option value="">Select Payment Method</option>
+                <option value="UPI">UPI</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Net Banking">Net Banking</option>
               </select>
+
             </div>
 
           </div>
 
-          <button className="w-full mt-6 bg-red-500 text-white py-3 rounded-md hover:bg-red-600">
+          <button
+            onClick={handleBooking}
+            className="w-full mt-6 bg-red-500 text-white py-3 rounded-md hover:bg-red-600">
             🎟️ Confirm Booking
           </button>
 
         </div>
 
       </div>
-
-      <Footer />
     </>
   );
 }
