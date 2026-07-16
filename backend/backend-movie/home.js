@@ -5,6 +5,7 @@ import cors from "cors";
 import bcrypt from "bcryptjs";
 import Booking from "./booking.js";
 import jwt from "jsonwebtoken";
+import auth from "./auth.js";
 const app = express();
 
 app.use(cors());
@@ -146,7 +147,7 @@ app.post("/login", async (req, res) => {
 
 });
 
-app.post("/booking", async (req, resp) => {
+app.post("/booking",auth, async (req, resp) => {
     try {
 
         const { movieName, theatre, date, time, seats, payment } = req.body;
@@ -206,6 +207,8 @@ app.get("/booking", async (req, resp) => {
 
     }
 });
+
+
 
 app.listen(4000, () => {
     console.log("SERVER RUNNING ON PORT 4000");
