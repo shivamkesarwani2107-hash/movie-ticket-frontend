@@ -37,12 +37,17 @@ export default function Booking() {
 
     });
 
-    
+
 
 
     const data = await response.json();
 
     if (response.ok) {
+
+      localStorage.setItem(
+        "booking",
+        JSON.stringify(data.booking)
+      );
 
       alert(data.message);
 
@@ -52,7 +57,8 @@ export default function Booking() {
       setTime("");
       setSeats("");
       setPayment("");
-      navigate("/payment")
+
+      navigate("/payment");
 
     } else {
 

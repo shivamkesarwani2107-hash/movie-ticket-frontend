@@ -47,12 +47,6 @@ function Header() {
                 >
                     🎟️ Booking
                 </button>
-                <button
-                    onClick={() => navigate("/contact")}
-                    className="cursor-pointer hover:text-red-500"
-                >
-                    📞 Contact
-                </button>
 
                 <button
                     onClick={() => navigate("/help")}

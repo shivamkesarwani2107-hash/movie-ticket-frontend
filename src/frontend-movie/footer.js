@@ -1,4 +1,6 @@
+import { useNavigate } from "react-router-dom";
 export default function Footer() {
+  const navigate = useNavigate();
   return (
     <footer className="bg-gray-900 text-white py-10 mt-10">
       <div className="max-w-7xl mx-auto px-6 text-center">
@@ -19,21 +21,37 @@ export default function Footer() {
 
         <div className="flex justify-center gap-10 mt-8 text-gray-300">
           <div>
-            <h3 className="font-semibold text-white">🎥 Movies</h3>
+            <button
+              onClick={() => navigate("/movie")}
+              className="font-semibold text-white"
+            >
+              🎥 Movies
+            </button>
             <p>Latest Releases</p>
             <p>Trending Movies</p>
             <p>Coming Soon</p>
           </div>
 
           <div>
-            <h3 className="font-semibold text-white">🎟️ Booking</h3>
+            <button
+              onClick={() => navigate("/booking")}
+              className="font-semibold text-white"
+            >
+              🎟️ Booking
+
+            </button>
             <p>Easy Booking</p>
             <p>Secure Payments</p>
             <p>Instant Confirmation</p>
           </div>
 
           <div>
-            <h3 className="font-semibold text-white">📞 Support</h3>
+            <button
+              onClick={() => navigate("/help")}
+              className="font-semibold text-white"
+            >
+              📞 Support
+            </button>
             <p>Help Center</p>
             <p>Contact Us</p>
             <p>FAQs</p>

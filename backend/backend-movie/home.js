@@ -6,6 +6,7 @@ import bcrypt from "bcryptjs";
 import Booking from "./booking.js";
 import jwt from "jsonwebtoken";
 import auth from "./auth.js";
+import Movie from "./movie.js"
 const app = express();
 
 app.use(cors());
@@ -44,11 +45,6 @@ app.post("/signup", async (req, resp) => {
 
         const existingUser = await User.findOne({ email });
 
-        if (existingUser) {
-            return resp.status(400).json({
-                message: "Email already exists",
-            });
-        }
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -73,6 +69,13 @@ app.post("/signup", async (req, resp) => {
             }
 
         });
+
+        if (existingUser) {
+            return resp.status(400).json({
+                message: "Email already exists",
+            });
+        }
+
 
     } catch (err) {
 
@@ -147,7 +150,7 @@ app.post("/login", async (req, res) => {
 
 });
 
-app.post("/booking",auth, async (req, resp) => {
+app.post("/booking", auth, async (req, resp) => {
     try {
 
         const { movieName, theatre, date, time, seats, payment } = req.body;
@@ -208,7 +211,47 @@ app.get("/booking", async (req, resp) => {
     }
 });
 
+app.post("/movie", async (req, resp) => {
+    try {
+        const { image,name, price, language, duration } = req.body;
 
+        const movie = new Movie({
+            image,name, price, language, duration
+        });
+        await movie.save();
+
+        resp.status(201).json({
+            message: "Movie Added Successfully",
+
+            movie
+        })
+    } catch (err) {
+
+        resp.status(500).json({
+
+            message: err.message
+
+        });
+
+    }
+});
+
+app.get("/movie", async (req, resp) => {
+    try {
+        const movie = await Movie.find();
+        resp.status(200).json(movie);
+
+    } catch (err) {
+
+        resp.status(500).json({
+
+            message: err.message
+
+        });
+
+    }
+
+});
 
 app.listen(4000, () => {
     console.log("SERVER RUNNING ON PORT 4000");

@@ -1,6 +1,8 @@
 import Header from "./header";
 export default function Ticket() {
 
+  const booking = JSON.parse(localStorage.getItem("booking"));
+
   return (
     <>
       <Header />
@@ -22,26 +24,32 @@ export default function Ticket() {
 
             <div className="flex justify-between border-b pb-2">
               <span className="font-semibold">🎬 Movie</span>
+              <span>{booking?.movieName}</span>
             </div>
 
             <div className="flex justify-between border-b pb-2">
               <span className="font-semibold">🏢 Theatre</span>
+              <span>{booking?.theatre}</span>
             </div>
 
             <div className="flex justify-between border-b pb-2">
               <span className="font-semibold">📅 Date</span>
+              <span>{booking?.date}</span>
             </div>
 
             <div className="flex justify-between border-b pb-2">
               <span className="font-semibold">⏰ Time</span>
+              <span>{booking?.time}</span>
             </div>
 
             <div className="flex justify-between border-b pb-2">
               <span className="font-semibold">💺 Seats</span>
+              <span>{booking?.seats}</span>
             </div>
 
             <div className="flex justify-between">
               <span className="font-semibold">💳 Payment</span>
+              <span>{booking?.payment}</span>
             </div>
 
           </div>

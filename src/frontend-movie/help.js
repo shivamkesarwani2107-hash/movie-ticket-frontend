@@ -51,6 +51,36 @@ export default function Help() {
                         <p>📧 I didn't receive my booking confirmation.</p>
                     </div>
 
+                    <div className="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+
+                        <div className="grid md:grid-cols-2 gap-8">
+
+                            <div>
+                                <h2 className="text-2xl font-semibold mb-4">
+                                    📍 Contact Information
+                                </h2>
+
+                                <p className="mb-3">
+                                    📧 <strong>Email:</strong> support@movieticket.com
+                                </p>
+
+                                <p className="mb-3">
+                                    📱 <strong>Phone:</strong> +91 9336991973
+                                </p>
+
+                                <p className="mb-3">
+                                    📍 <strong>Address:</strong> Prayagraj, Uttar Pradesh, India
+                                </p>
+
+                                <p>
+                                    🕒 <strong>Support Hours:</strong> 9:00 AM - 9:00 PM
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
                     <div className="bg-white p-6 rounded-lg shadow-md">
                         <h2 className="text-2xl font-semibold mb-4">
                             📜 Terms & Conditions
@@ -61,7 +91,7 @@ export default function Help() {
                         <p>• Carry a valid ID if requested by the theatre.</p>
                     </div>
 
-                    
+
 
                 </div>
             </div>

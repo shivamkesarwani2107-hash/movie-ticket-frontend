@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 
 export default function Payment() {
     const navigate = useNavigate();
+
+    const booking = JSON.parse(localStorage.getItem("booking"));
     return (
         <>
             <Header />
@@ -25,17 +27,17 @@ export default function Payment() {
 
                         <div className="flex justify-between mb-2">
                             <span>🎬 Movie</span>
-                            <span>Avengers</span>
+                            <span>{booking?.movieName}</span>
                         </div>
 
                         <div className="flex justify-between mb-2">
                             <span>💺 Seats</span>
-                            <span>2</span>
+                            <span>{booking?.seats}</span>
                         </div>
 
                         <div className="flex justify-between mb-2">
                             <span>🏢 Theatre</span>
-                            <span>PVR</span>
+                            <span>{booking?.theatre}</span>
                         </div>
 
                         <hr className="my-3" />

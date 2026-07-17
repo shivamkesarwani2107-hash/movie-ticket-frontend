@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./frontend-movie/home.js";
 import Login from "./frontend-movie/login.js";
-import Contact from "./frontend-movie/contact.js";
 import Movie from "./frontend-movie/movie.js";
 import Booking from "./frontend-movie/booking.js";
 import Signup from "./frontend-movie/signup.js";
@@ -60,15 +59,6 @@ function App() {
           element={
             <ProtectedRoute>
               <Profile />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/contact"
-          element={
-            <ProtectedRoute>
-              <Contact />
             </ProtectedRoute>
           }
         />
