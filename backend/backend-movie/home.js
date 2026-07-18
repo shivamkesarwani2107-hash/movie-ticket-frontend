@@ -7,6 +7,7 @@ import Booking from "./booking.js";
 import jwt from "jsonwebtoken";
 import auth from "./auth.js";
 import Movie from "./movie.js"
+import sendBookingEmail from "./sendEmail.js";
 const app = express();
 
 app.use(cors());
@@ -45,6 +46,11 @@ app.post("/signup", async (req, resp) => {
 
         const existingUser = await User.findOne({ email });
 
+        if (existingUser) {
+            return resp.status(400).json({
+                message: "Email already exists",
+            });
+        }
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -57,25 +63,13 @@ app.post("/signup", async (req, resp) => {
         await user.save();
 
         resp.status(201).json({
-
             message: "Signup Successfully",
-
             user: {
-
                 id: user._id,
                 name: user.name,
                 email: user.email
-
             }
-
         });
-
-        if (existingUser) {
-            return resp.status(400).json({
-                message: "Email already exists",
-            });
-        }
-
 
     } catch (err) {
 
@@ -85,6 +79,7 @@ app.post("/signup", async (req, resp) => {
 
     }
 });
+
 
 app.post("/login", async (req, res) => {
 
@@ -208,6 +203,16 @@ app.post("/booking", auth, async (req, res) => {
 
 
         const booking = await Booking.create({
+            movieName,
+            theatre,
+            date,
+            time,
+            seats,
+            payment,
+        });
+
+        await sendBookingEmail({
+            email: req.user.email,
             movieName,
             theatre,
             date,

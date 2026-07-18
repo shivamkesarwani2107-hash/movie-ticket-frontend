@@ -6,7 +6,7 @@ const userSchema = new mongoose.Schema({
         required: true,
         trim: true,
         minlength: [3, "Name must be at least 3 characters"],
-        maxlength: [15, "Name cannot exceed 30 characters"],
+        maxlength: [30, "Name cannot exceed 30 characters"],
     },
 
     email: {
