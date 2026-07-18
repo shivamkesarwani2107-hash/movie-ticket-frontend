@@ -7,9 +7,9 @@ const movieSchema = new mongoose.Schema({
         required: true
     },
 
-    name:{
-        type:String,
-        required:true
+    name: {
+        type: String,
+        required: true
     },
 
     price: {
@@ -26,7 +26,26 @@ const movieSchema = new mongoose.Schema({
     duration: {
         type: String,
         required: true
-    }
+    },
+
+    slots: [
+        {
+            time: {
+                type: String,
+                required: true
+            },
+
+            totalSeats: {
+                type: Number,
+                default: 150
+            },
+
+            bookedSeats: {
+                type: Number,
+                default: 0
+            }
+        }
+    ]
 
 },
     {

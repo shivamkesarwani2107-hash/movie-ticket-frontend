@@ -13,6 +13,7 @@ export default function Booking() {
   const [time, setTime] = useState("");
   const [movies, setMovies] = useState([]);
   const [filteredMovies, setFilteredMovies] = useState([]);
+  const [selectedMovie, setSelectedMovie] = useState(null);
   const navigate = useNavigate();
   const today = new Date().toISOString().split("T")[0];
 
@@ -73,8 +74,16 @@ export default function Booking() {
         JSON.stringify(data.booking)
       );
 
-
       alert(data.message);
+
+      const movieResponse = await fetch("http://localhost:4000/movie");
+      const movieData = await movieResponse.json();
+
+      const foundMovie = movieData.find(
+        (m) => m.name === movieName
+      );
+
+      setSelectedMovie(foundMovie);
 
       setMovieName("");
       setTheatre("");
@@ -104,6 +113,29 @@ export default function Booking() {
       setMovieName(movie.name);
     }
   }, [movie]);
+
+  useEffect(() => {
+    if (!movieName) return;
+
+    fetch("http://localhost:4000/movie")
+      .then((res) => res.json())
+      .then((data) => {
+        const foundMovie = data.find(
+          (m) => m.name === movieName
+        );
+
+        setSelectedMovie(foundMovie);
+      })
+      .catch((err) => console.log(err));
+  }, [movieName]);
+
+  const selectedSlot = selectedMovie?.slots?.find(
+    (slot) => slot.time === time
+  );
+
+  const availableSeats = selectedSlot
+    ? selectedSlot.totalSeats - selectedSlot.bookedSeats
+    : null;
 
 
   return (
@@ -187,12 +219,29 @@ export default function Booking() {
             <div>
               <label className="font-semibold">⏰ Show Time</label>
 
-              <input
-                type="time"
+              <select
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
                 className="w-full border rounded-md p-3 mt-2 mb-4 outline-none"
-              />
+              >
+                <option value="">Select Show Time</option>
+
+                {selectedMovie?.slots?.map((slot) => (
+
+                  <option
+                    key={slot.time}
+                    value={slot.time}
+                  >
+                    {slot.time} (
+                    Available Seats:
+                    {slot.totalSeats - slot.bookedSeats}
+                    )
+
+                  </option>
+
+                ))}
+
+              </select>
 
               <label className="font-semibold">💺 Number of Seats</label>
               <input
@@ -235,9 +284,18 @@ export default function Booking() {
           </div>
 
           <button
+            disabled={availableSeats === null || availableSeats === 0}
             onClick={handleBooking}
-            className="w-full mt-6 bg-red-500 text-white py-3 rounded-md hover:bg-red-600">
-            🎟️ Confirm Booking
+            className={`w-full mt-6 py-3 rounded-md text-white ${availableSeats === null || availableSeats === 0
+                ? "bg-gray-400 cursor-not-allowed"
+                : "bg-red-500 hover:bg-red-600"
+              }`}
+          >
+            {availableSeats === null
+              ? "⏰ Select Show Time"
+              : availableSeats === 0
+                ? "🚫 House Full"
+                : "🎟️ Confirm Booking"}
           </button>
 
         </div>

@@ -175,7 +175,37 @@ app.post("/booking", auth, async (req, res) => {
             });
         }
 
-        
+        const movie = await Movie.findOne({ name: movieName });
+
+        if (!movie) {
+            return res.status(404).json({
+                message: "Movie not found"
+            });
+        }
+
+        const slot = movie.slots.find(
+            (slot) => slot.time === time
+        );
+
+        if (!slot) {
+            return res.status(404).json({
+                message: "Invalid show time"
+            });
+        }
+
+        const availableSeats = slot.totalSeats - slot.bookedSeats;
+
+        if (availableSeats < Number(seats)) {
+            return res.status(400).json({
+                message: "Seats not available",
+            });
+        }
+
+        slot.bookedSeats += Number(seats);
+
+        await movie.save();
+
+
 
         const booking = await Booking.create({
             movieName,
@@ -220,7 +250,26 @@ app.post("/movie", async (req, resp) => {
         const { image, name, price, language, duration } = req.body;
 
         const movie = new Movie({
-            image, name, price, language, duration
+            image,
+            name,
+            price,
+            language,
+            duration,
+
+            slots: [
+                {
+                    time: "09:00-12:00"
+                },
+                {
+                    time: "12:00-03:00"
+                },
+                {
+                    time: "03:00-06:00"
+                },
+                {
+                    time: "06:00-09:00"
+                }
+            ]
         });
         await movie.save();
 
