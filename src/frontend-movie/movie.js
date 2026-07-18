@@ -1,20 +1,35 @@
 import { useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 export default function Movie() {
-
   const navigate = useNavigate();
 
-  const [movies, setMovies] = useState([]);
+  const getMovies = async () => {
+    const response = await fetch("http://localhost:4000/movie");
 
-  useEffect(() => {
+    if (!response.ok) {
+      throw new Error("Failed to fetch movies");
+    }
 
-    fetch("http://localhost:4000/movie")
-      .then((res) => res.json())
-      .then((data) => setMovies(data))
-      .catch((err) => console.log(err));
+    return response.json();
+  };
 
-  }, []);
+  const {
+    data: movies = [],
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["movies"],
+    queryFn: getMovies,
+  });
+
+  if (isLoading) {
+    return <h1>Loading...</h1>;
+  }
+
+  if (error) {
+    return <h1>Something went wrong</h1>;
+  }
 
   return (
     <div className="min-h-screen bg-gray-100 py-10">

@@ -1,31 +1,9 @@
 import Header from "./header";
-import { useNavigate } from "react-router-dom";
-import { useEffect } from "react";
 
 export default function Profile() {
-
-  const navigate = useNavigate();
-
   const user = JSON.parse(localStorage.getItem("user"));
 
-  useEffect(() => { 
-
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-      navigate("/login");
-    }
-
-  }, [navigate]);
-
-  const handleLogout = () => {
-
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-
-    navigate("/goodbye");
-
-  };
+ 
 
   return (
     <>
@@ -63,18 +41,10 @@ export default function Profile() {
               <strong>Email :</strong> {user?.email}
             </p>
 
-            <p>
-              <strong>Total Bookings :</strong> 5
-            </p>
-
+           
           </div>
 
-          <button
-            onClick={handleLogout}
-            className="w-full mt-6 bg-red-500 text-white py-2 rounded-md hover:bg-red-600"
-          >
-            Logout
-          </button>
+          
 
         </div>
 

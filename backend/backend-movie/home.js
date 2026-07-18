@@ -150,10 +150,17 @@ app.post("/login", async (req, res) => {
 
 });
 
-app.post("/booking", auth, async (req, resp) => {
+app.post("/booking", auth, async (req, res) => {
     try {
 
-        const { movieName, theatre, date, time, seats, payment } = req.body;
+        const {
+            movieName,
+            theatre,
+            date,
+            time,
+            seats,
+            payment,
+        } = req.body;
 
         if (
             !movieName ||
@@ -163,39 +170,36 @@ app.post("/booking", auth, async (req, resp) => {
             !seats ||
             !payment
         ) {
-            return resp.status(400).json({
-                message: "All fields are required"
+            return res.status(400).json({
+                message: "All fields are required",
             });
         }
 
-        const booking = new Booking({
+        
 
+        const booking = await Booking.create({
             movieName,
             theatre,
             date,
             time,
             seats,
-            payment
-
+            payment,
         });
 
-        await booking.save();
-
-        resp.status(201).json({
-
+        res.status(201).json({
             message: "Booking Successful",
-            booking
-
+            booking,
         });
 
     } catch (err) {
 
-        resp.status(500).json({
-            message: err.message
+        res.status(500).json({
+            message: err.message,
         });
 
     }
 });
+
 
 app.get("/booking", async (req, resp) => {
     try {
@@ -213,10 +217,10 @@ app.get("/booking", async (req, resp) => {
 
 app.post("/movie", async (req, resp) => {
     try {
-        const { image,name, price, language, duration } = req.body;
+        const { image, name, price, language, duration } = req.body;
 
         const movie = new Movie({
-            image,name, price, language, duration
+            image, name, price, language, duration
         });
         await movie.save();
 
@@ -252,6 +256,7 @@ app.get("/movie", async (req, resp) => {
     }
 
 });
+
 
 app.listen(4000, () => {
     console.log("SERVER RUNNING ON PORT 4000");

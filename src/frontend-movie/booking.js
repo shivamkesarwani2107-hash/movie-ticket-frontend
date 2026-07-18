@@ -1,18 +1,42 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import Header from "./header";
-import { useState } from "react";
-
+import { useState, useEffect } from "react";
 export default function Booking() {
+  const location = useLocation();
+  const movie = location.state?.movie;
+
   const [movieName, setMovieName] = useState("");
   const [theatre, setTheatre] = useState("");
   const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
   const [seats, setSeats] = useState("");
   const [payment, setPayment] = useState("");
-
+  const [time, setTime] = useState("");
+  const [movies, setMovies] = useState([]);
+  const [filteredMovies, setFilteredMovies] = useState([]);
   const navigate = useNavigate();
+  const today = new Date().toISOString().split("T")[0];
 
   const handleBooking = async () => {
+
+    if (
+      !movieName ||
+      !theatre ||
+      !date ||
+      !time ||
+      !seats ||
+      !payment
+    ) {
+      alert("All fields are required");
+      return;
+    }
+
+
+    if (date < today) {
+      alert("Past date booking is not allowed");
+      return;
+    }
+
+
     const response = await fetch("http://localhost:4000/booking", {
       method: "POST",
 
@@ -49,6 +73,7 @@ export default function Booking() {
         JSON.stringify(data.booking)
       );
 
+
       alert(data.message);
 
       setMovieName("");
@@ -67,6 +92,20 @@ export default function Booking() {
     }
   }
 
+  useEffect(() => {
+    fetch("http://localhost:4000/movie")
+      .then((res) => res.json())
+      .then((data) => setMovies(data))
+      .catch((err) => console.log(err));
+  }, [])
+
+  useEffect(() => {
+    if (movie) {
+      setMovieName(movie.name);
+    }
+  }, [movie]);
+
+
   return (
 
     <>
@@ -84,13 +123,47 @@ export default function Booking() {
 
             <div>
               <label className="font-semibold">🎬 Movie Name</label>
-              <input
-                type="text"
-                placeholder="Enter Movie Name"
-                value={movieName}
-                onChange={(e) => setMovieName(e.target.value)}
-                className="w-full border rounded-md p-3 mt-2 mb-4 outline-none"
-              />
+
+              <div className="relative mt-2 mb-4">
+                <input
+                  type="text"
+                  placeholder="Search Movie..."
+                  value={movieName}
+                  onChange={(e) => {
+                    const value = e.target.value;
+
+                    setMovieName(value);
+
+                    if (value.trim() === "") {
+                      setFilteredMovies([]);
+                    } else {
+                      const result = movies.filter((movie) =>
+                        movie.name.toLowerCase().includes(value.toLowerCase())
+                      );
+
+                      setFilteredMovies(result);
+                    }
+                  }}
+                  className="w-full border rounded-md p-3 outline-none"
+                />
+
+                {filteredMovies.length > 0 && (
+                  <div className="absolute w-full bg-white border rounded-md shadow-lg max-h-48 overflow-y-auto z-50">
+                    {filteredMovies.map((movie) => (
+                      <div
+                        key={movie._id}
+                        onClick={() => {
+                          setMovieName(movie.name);
+                          setFilteredMovies([]);
+                        }}
+                        className="p-3 cursor-pointer hover:bg-red-100"
+                      >
+                        {movie.name}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
 
               <label className="font-semibold">🏢 Theatre</label>
               <input
@@ -105,6 +178,7 @@ export default function Booking() {
               <input
                 type="date"
                 value={date}
+                min={today}
                 onChange={(e) => setDate(e.target.value)}
                 className="w-full border rounded-md p-3 mt-2 mb-4 outline-none"
               />
@@ -112,6 +186,7 @@ export default function Booking() {
 
             <div>
               <label className="font-semibold">⏰ Show Time</label>
+
               <input
                 type="time"
                 value={time}
@@ -124,7 +199,20 @@ export default function Booking() {
                 type="number"
                 placeholder="Enter Seats"
                 value={seats}
-                onChange={(e) => setSeats(e.target.value)}
+                min="1"
+                max="15"
+                onChange={(e) => {
+                  const value = Number(e.target.value);
+
+                  if (e.target.value === "") {
+                    setSeats("");
+                    return;
+                  }
+
+                  if (value >= 1 && value <= 15) {
+                    setSeats(value);
+                  }
+                }}
                 className="w-full border rounded-md p-3 mt-2 mb-4 outline-none"
               />
 

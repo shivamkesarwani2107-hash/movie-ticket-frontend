@@ -22,7 +22,7 @@ const bookingSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
-
+    
     seats: {
         type: Number,
         required: true,
