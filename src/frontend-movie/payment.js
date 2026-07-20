@@ -5,6 +5,71 @@ export default function Payment() {
     const navigate = useNavigate();
 
     const booking = JSON.parse(localStorage.getItem("booking"));
+    const handlePayment = async () => {
+
+        try {
+
+            const response = await fetch("http://localhost:4000/create-order", {
+                method: "POST"
+            });
+
+            const order = await response.json();
+
+            const options = {
+
+                key: process.env.REACT_APP_RAZORPAY_KEY_ID,
+
+                amount: order.amount,
+
+                currency: order.currency,
+
+                name: "Movie Ticket Booking",
+
+                description: "Movie Ticket",
+
+                order_id: order.id,
+
+                handler: async function (response) {
+
+                    console.log(response);
+
+                    alert("Payment Successful");
+
+                    navigate("/ticket");
+
+                },
+
+                prefill: {
+
+                    name: "Shivam",
+
+                    email: "shivam@gmail.com"
+
+                },
+
+                theme: {
+
+                    color: "#22c55e"
+
+                }
+
+            };
+
+            const razorpay = new window.Razorpay(options);
+
+            razorpay.open();
+
+        }
+
+        catch (err) {
+
+            console.log(err);
+
+            alert("Payment Failed");
+
+        }
+
+    }
     return (
         <>
             <Header />
@@ -50,9 +115,11 @@ export default function Payment() {
                     </div>
 
                     <button
-                        onClick={() => navigate("/ticket")}
+                        onClick={handlePayment}
                         className="w-full bg-green-500 text-white py-3 rounded-md hover:bg-green-600">
+
                         Pay Now
+
                     </button>
 
                 </div>
