@@ -159,9 +159,7 @@ export default function Home() {
 
       </section>
 
-
       <Movie />
-
 
       <section className="py-12 bg-black">
 
