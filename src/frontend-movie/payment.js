@@ -10,7 +10,23 @@ export default function Payment() {
         try {
 
             const response = await fetch("http://localhost:4000/create-order", {
-                method: "POST"
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    movieName: booking.movieName,
+
+                    seats: booking.seats
+
+                })
+
             });
 
             const order = await response.json();
@@ -19,15 +35,15 @@ export default function Payment() {
 
                 key: process.env.REACT_APP_RAZORPAY_KEY_ID,
 
-                amount: order.amount,
+                amount: order.order.amount,
 
-                currency: order.currency,
+                currency: order.order.currency,
 
                 name: "Movie Ticket Booking",
 
                 description: "Movie Ticket",
 
-                order_id: order.id,
+                order_id: order.order.id,
 
                 handler: async function (response) {
 
@@ -109,7 +125,9 @@ export default function Payment() {
 
                         <div className="flex justify-between font-bold text-lg">
                             <span>Total</span>
-                            <span className="text-red-500">₹500</span>
+                            <span className="text-red-500">
+                                ₹{booking?.price ? booking.price * booking.seats : "Loading..."}
+                            </span>
                         </div>
 
                     </div>

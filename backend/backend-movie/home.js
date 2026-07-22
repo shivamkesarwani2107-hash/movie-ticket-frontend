@@ -14,6 +14,7 @@ const razorpay = new Razorpay({
     key_id: process.env.RAZORPAY_KEY_ID,
     key_secret: process.env.RAZORPAY_KEY_SECRET,
 });
+
 app.use(cors());
 app.use(express.json());
 
@@ -309,7 +310,7 @@ app.get("/movie", async (req, resp) => {
 
             message: err.message
 
-        }); 
+        });
 
     }
 
@@ -319,9 +320,21 @@ app.post("/create-order", async (req, res) => {
 
     try {
 
+        const { movieName, seats } = req.body;
+
+        const movie = await Movie.findOne({ name: movieName });
+
+        if (!movie) {
+            return res.status(404).json({
+                message: "Movie not found"
+            });
+        }
+
+        const totalAmount = movie.price * Number(seats);
+
         const options = {
 
-            amount: 500 * 100,
+            amount: totalAmount * 100,
 
             currency: "INR",
 
@@ -331,7 +344,10 @@ app.post("/create-order", async (req, res) => {
 
         const order = await razorpay.orders.create(options);
 
-        res.status(200).json(order);
+        res.status(200).json({
+            order,
+            totalAmount
+        });
 
     }
 

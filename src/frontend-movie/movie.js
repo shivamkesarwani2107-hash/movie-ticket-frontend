@@ -32,54 +32,94 @@ export default function Movie() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 py-10">
+  <section className="min-h-screen bg-gradient-to-b from-gray-100 to-white py-12">
 
-      <h1 className="text-4xl font-bold text-center text-red-500 mb-10">
-        🎥 Movies
-      </h1>
+    <div className="max-w-7xl mx-auto px-5">
 
-      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+      <div className="flex justify-between items-center mb-10">
+
+        <div>
+
+          <h1 className="text-4xl md:text-5xl font-bold">
+            🎬 Now Showing
+          </h1>
+
+          <p className="text-gray-500 mt-2">
+            Book your favourite movie in just one click.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
 
         {movies.map((movie) => (
 
           <div
             key={movie._id}
-            className="bg-white rounded-lg shadow-lg overflow-hidden"
+            className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 hover:-translate-y-2"
           >
 
-            <img
-              src={movie.image}
-              alt="Movie"
-              className="w-full h-72 object-cover"
-            />
+            <div className="relative overflow-hidden">
 
-            <div className="p-4">
+              <img
+                src={movie.image}
+                alt={movie.name}
+                className="w-full h-96 object-cover group-hover:scale-110 transition duration-500"
+              />
 
-              <p className="text-gray-600 mt-2">
-                Name:- {movie.name}
-              </p>
+              <div className="absolute top-3 left-3 bg-yellow-400 text-black px-3 py-1 rounded-full text-sm font-bold">
+                ⭐ 4.8
+              </div>
 
-              <p className="text-gray-600 mt-2">
-                Lang:- {movie.language}
-              </p>
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black/40 to-transparent h-28"></div>
 
-              <p className="text-gray-600 mt-2">
-                Duration:- {movie.duration}
-              </p>
+              <h2 className="absolute bottom-4 left-4 text-white text-xl font-bold">
+                {movie.name}
+              </h2>
 
-              <p className="text-red-500 font-bold mt-2">
-                Price:- {movie.price}
-              </p>
+            </div>
+
+            <div className="p-5">
+
+              <div className="flex flex-wrap gap-2 mb-4">
+
+                <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">
+                  🌐 {movie.language}
+                </span>
+
+                <span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+                  ⏰ {movie.duration}
+                </span>
+
+              </div>
+
+              <div className="flex justify-between items-center">
+
+                <div>
+
+                  <p className="text-gray-400 text-sm">
+                    Starting From
+                  </p>
+
+                  <h2 className="text-2xl font-bold text-red-600">
+                    ₹{movie.price}
+                  </h2>
+
+                </div>
+
+              </div>
 
               <button
                 onClick={() =>
                   navigate("/booking", {
-                    state: { movie }
+                    state: { movie },
                   })
                 }
-                className="w-full mt-4 bg-red-500 text-white py-2 rounded-md hover:bg-red-600"
+                className="mt-6 w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-semibold transition"
               >
-                🎟️ Book Now
+                🎟 Book Now
               </button>
 
             </div>
@@ -91,5 +131,7 @@ export default function Movie() {
       </div>
 
     </div>
-  );
+
+  </section>
+);
 }

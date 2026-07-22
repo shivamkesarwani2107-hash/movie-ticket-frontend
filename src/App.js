@@ -8,7 +8,6 @@ import Help from "./frontend-movie/help.js";
 import Ticket from "./frontend-movie/ticket.js";
 import Payment from "./frontend-movie/payment.js";
 import Profile from "./frontend-movie/profile.js";
-import Goodbye from "./frontend-movie/goodbye.js";
 import ProtectedRoute from "./frontend-movie/ProtectedRoute";
 function App() {
   return (
@@ -66,18 +65,11 @@ function App() {
         <Route
           path="/help"
           element={
-            <ProtectedRoute>
               <Help />
-            </ProtectedRoute>
           }
         />
 
-        <Route
-          path="/goodbye"
-          element={
-              <Goodbye />
-          }
-        />
+        
       </Routes>
     </BrowserRouter>
   )
